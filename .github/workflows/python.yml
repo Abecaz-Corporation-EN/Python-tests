@@ -1,0 +1,34 @@
+name: Python Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure Git SHA-256
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Compiling Python...
+        run: python -m py_compile python/main.py
+
+      - name: Executing
+        run: python python/main.py
+
+      - name: Finalized!
+        run: echo "Finalized!"
