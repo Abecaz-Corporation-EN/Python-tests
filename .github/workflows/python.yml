@@ -24,7 +24,10 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Compiling Python...
+      - name: Running Python
+        run: echo "> Running Python"
+
+      - name: Verifing Python...
         run: python -m py_compile python/main.py
 
       - name: Executing
